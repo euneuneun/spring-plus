@@ -6,6 +6,10 @@ spring:
      username: ${DB_USERNAME}
      password: ${DB_PASSWORD}
      driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:dummy_data.sql
 
   jpa:
     hibernate:
@@ -14,6 +18,7 @@ spring:
       hibernate:
         format_sql: true
     show-sql: true
+    defer-datasource-initialization: true
 
 jwt:
   secret:
