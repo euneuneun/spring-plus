@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+"-//Puppy Crawl//DTD Suppressions 1.1//EN"
+"http://www.puppycrawl.com/dtds/suppressions_1_1.dtd">
+
+<suppressions>
+	<!-- 테스트 메서드는 한글/언더스코어 이름(예: todo_단건_조회에_성공한다) 허용 -->
+	<suppress checks="MethodName" files="[\\/]src[\\/]test[\\/]"/>
+</suppressions>
