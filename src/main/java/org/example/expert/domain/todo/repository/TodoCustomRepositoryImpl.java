@@ -55,8 +55,7 @@ public class TodoCustomRepositoryImpl implements TodoCustomRepository {
 					.where(manager.todo.eq(todo)),
 				JPAExpressions.select(comment.count())
 					.from(comment)
-					.where(comment.todo.eq(todo))
-			))
+					.where(comment.todo.eq(todo))))
 			.from(todo)
 			.where(builder)
 			.orderBy(todo.createdAt.desc())
