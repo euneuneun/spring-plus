@@ -1,10 +1,16 @@
 package org.example.expert.domain.chat.controller;
 
-import org.example.expert.domain.chat.dto.ChatMessage;
+import org.example.expert.domain.chat.dto.request.ChatMessageRequest;
+import org.example.expert.domain.chat.entity.ChatMessage;
+import org.example.expert.domain.chat.repository.ChatMessasgeRepository;
+import org.example.expert.domain.common.exception.UserNotFoundException;
+import org.example.expert.domain.user.entity.User;
+import org.example.expert.domain.user.repository.UserRepository;
 import org.springframework.messaging.handler.annotation.MessageMapping;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class ChatController {
@@ -12,24 +18,31 @@ public class ChatController {
 	// 속성
 	// 실제 메세지를 보낼 때 사용한다.
 	private final SimpMessagingTemplate messagingTemplate;
+	private final UserRepository userRepository;
+	private final ChatMessasgeRepository chatMessasgeRepository;
 
 	// 생성자
-	public ChatController(SimpMessagingTemplate messagingTemplate) {
+	public ChatController(SimpMessagingTemplate messagingTemplate, UserRepository userRepository,
+		ChatMessasgeRepository chatMessasgeRepository) {
 		this.messagingTemplate = messagingTemplate;
+		this.userRepository = userRepository;
+		this.chatMessasgeRepository = chatMessasgeRepository;
 	}
 
 	// 기능
 	@MessageMapping("/chat.send")
 	public void send(
-		ChatMessage message,
-		SimpMessageHeaderAccessor headerAccessor // 누가 보냈는지 값 확인
-	) {
-		String sessionId = headerAccessor.getSessionId();
-		System.out.println("서버 수신 메세지");
-		System.out.println("sessionId = " + sessionId);
-		System.out.println("content = " + message.getContent());
+		@Valid ChatMessageRequest request) {
+		User sender = userRepository.findById(request.getSenderId())
+			.orElseThrow(() -> new UserNotFoundException("user not found"));
 
-		messagingTemplate.convertAndSend("/sub/chat", message);
+		ChatMessage message = new ChatMessage(sender, request.getContent());
+
+		chatMessasgeRepository.save(message);
+
+		// 받은 메시지를 발송 채팅방에 발송 시켜줘야 한다.
+		// 외부에서 받아온 dto를 전달 시켜줄 예정
+		messagingTemplate.convertAndSend("/sub/chat", request);
 	}
 
 }
