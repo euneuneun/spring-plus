@@ -33,6 +33,9 @@ public class ChatMessage {
 	private LocalDateTime createdAt;
 
 	// 생성자
+	protected ChatMessage() {
+	}
+
 	public ChatMessage(User senderId, String content) {
 		this.senderId = senderId;
 		this.content = content;
@@ -40,6 +43,10 @@ public class ChatMessage {
 	}
 
 	// 기능
+	public Long getId() {
+		return id;
+	}
+
 	public User getSenderId() {
 		return senderId;
 	}
