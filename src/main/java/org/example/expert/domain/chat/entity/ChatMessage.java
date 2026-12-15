@@ -20,12 +20,11 @@ public class ChatMessage {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	// @JoinColumn(name = "chat_room_id")
-	// @ManyToOne(fetch = FetchType.LAZY)
-	// private ChatRoom chatRoom;
+	@ManyToOne(fetch = FetchType.LAZY)
+	private ChatRoom chatRoom;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	private User senderId;
+	private User sender;
 
 	@Column(nullable = false)
 	private String content;
@@ -36,10 +35,11 @@ public class ChatMessage {
 	protected ChatMessage() {
 	}
 
-	public ChatMessage(User senderId, String content) {
-		this.senderId = senderId;
+	public ChatMessage(User sender, String content, ChatRoom chatRoom) {
+		this.sender = sender;
 		this.content = content;
-		this.createdAt = createdAt = LocalDateTime.now();
+		this.chatRoom = chatRoom;
+		this.createdAt = LocalDateTime.now();
 	}
 
 	// 기능
@@ -47,12 +47,16 @@ public class ChatMessage {
 		return id;
 	}
 
-	public User getSenderId() {
-		return senderId;
+	public User getSender() {
+		return sender;
 	}
 
 	public String getContent() {
 		return content;
+	}
+
+	public ChatRoom getChatRoom() {
+		return chatRoom;
 	}
 
 	public LocalDateTime getCreatedAt() {

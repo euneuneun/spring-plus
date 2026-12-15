@@ -13,7 +13,7 @@ public interface ChatMessasgeRepository extends JpaRepository<ChatMessage, Long>
 	@Query("""
 		select m
 		from ChatMessage m
-		join fetch m.senderId
+		join fetch m.sender
 		order by m.id desc
 		""")
 	List<ChatMessage> findRecentMessage(Pageable pageable);
@@ -21,7 +21,7 @@ public interface ChatMessasgeRepository extends JpaRepository<ChatMessage, Long>
 	@Query("""
 		select m
 		from ChatMessage m
-		join fetch m.senderId
+		join fetch m.sender
 		where m.id < :lastMessageId
 		order by m.id desc
 		""")

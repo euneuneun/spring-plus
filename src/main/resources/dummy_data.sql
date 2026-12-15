@@ -89,8 +89,8 @@ INSERT INTO comments (id, contents, user_id, todo_id, created_at, modified_at) V
 (28, '댓글 28', 4, 22, NOW(), NOW());
 
 -- 채팅 메시지 (id가 클수록 최신)
--- 컬럼명 sender_id_id: ChatMessage.senderId 필드에 @JoinColumn이 없어서 생긴 이름. 엔티티 매핑을 바꾸면 같이 수정할 것
-INSERT INTO chat_message (id, sender_id_id, content, created_at) VALUES
+-- 컬럼명 sender_id: ChatMessage.sender 필드(@ManyToOne, @JoinColumn 없음)의 기본 조인 컬럼명. 엔티티 매핑을 바꾸면 같이 수정할 것
+INSERT INTO chat_message (id, sender_id, content, created_at) VALUES
 (1, 2, '채팅 1', NOW() - INTERVAL 60 MINUTE),
 (2, 3, '채팅 2', NOW() - INTERVAL 58 MINUTE),
 (3, 4, '채팅 3', NOW() - INTERVAL 56 MINUTE),

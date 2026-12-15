@@ -17,8 +17,8 @@ public class ChatMessageResponse {
 	public ChatMessageResponse(ChatMessage message) {
 		this.messageId = message.getId();
 		this.content = message.getContent();
-		this.senderId = message.getSenderId().getId();
-		this.senderName = message.getSenderId().getNickname();
+		this.senderId = message.getSender().getId();
+		this.senderName = message.getSender().getNickname();
 		this.createdAt = message.getCreatedAt();
 	}
 

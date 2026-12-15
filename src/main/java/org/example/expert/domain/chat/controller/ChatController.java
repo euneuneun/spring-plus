@@ -2,7 +2,10 @@ package org.example.expert.domain.chat.controller;
 
 import org.example.expert.domain.chat.dto.request.ChatMessageRequest;
 import org.example.expert.domain.chat.entity.ChatMessage;
+import org.example.expert.domain.chat.entity.ChatRoom;
 import org.example.expert.domain.chat.repository.ChatMessasgeRepository;
+import org.example.expert.domain.chat.repository.ChatRoomRepository;
+import org.example.expert.domain.common.exception.ChatRoomNotFoundException;
 import org.example.expert.domain.common.exception.UserNotFoundException;
 import org.example.expert.domain.user.entity.User;
 import org.example.expert.domain.user.repository.UserRepository;
@@ -20,13 +23,15 @@ public class ChatController {
 	private final SimpMessagingTemplate messagingTemplate;
 	private final UserRepository userRepository;
 	private final ChatMessasgeRepository chatMessasgeRepository;
+	private final ChatRoomRepository chatRoomRepository;
 
 	// 생성자
 	public ChatController(SimpMessagingTemplate messagingTemplate, UserRepository userRepository,
-		ChatMessasgeRepository chatMessasgeRepository) {
+		ChatMessasgeRepository chatMessasgeRepository, ChatRoomRepository chatRoomRepository) {
 		this.messagingTemplate = messagingTemplate;
 		this.userRepository = userRepository;
 		this.chatMessasgeRepository = chatMessasgeRepository;
+		this.chatRoomRepository = chatRoomRepository;
 	}
 
 	// 기능
@@ -34,9 +39,12 @@ public class ChatController {
 	public void send(
 		@Valid ChatMessageRequest request) {
 		User sender = userRepository.findById(request.getSenderId())
-			.orElseThrow(() -> new UserNotFoundException("user not found"));
+			.orElseThrow(() -> new UserNotFoundException());
 
-		ChatMessage message = new ChatMessage(sender, request.getContent());
+		ChatRoom chatRoom = chatRoomRepository.findById(request.getChatRoomId())
+			.orElseThrow(() -> new ChatRoomNotFoundException());
+
+		ChatMessage message = new ChatMessage(sender, request.getContent(), chatRoom);
 
 		chatMessasgeRepository.save(message);
 

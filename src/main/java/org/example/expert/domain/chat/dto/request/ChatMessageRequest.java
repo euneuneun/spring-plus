@@ -13,10 +13,14 @@ public class ChatMessageRequest {
 	@Size(min = 1)
 	private String content;
 
+	@NotNull
+	private Long chatRoomId;
+
 	// 생성자
-	public ChatMessageRequest(Long senderId, String content) {
+	public ChatMessageRequest(Long senderId, String content, Long chatRoom) {
 		this.senderId = senderId;
 		this.content = content;
+		this.chatRoomId = chatRoom;
 	}
 
 	// 기능
@@ -26,5 +30,9 @@ public class ChatMessageRequest {
 
 	public String getContent() {
 		return content;
+	}
+
+	public Long getChatRoomId() {
+		return chatRoomId;
 	}
 }
