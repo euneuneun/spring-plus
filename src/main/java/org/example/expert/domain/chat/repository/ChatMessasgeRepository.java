@@ -6,7 +6,6 @@ import org.example.expert.domain.chat.entity.ChatMessage;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 
 public interface ChatMessasgeRepository extends JpaRepository<ChatMessage, Long> {
 
@@ -14,18 +13,21 @@ public interface ChatMessasgeRepository extends JpaRepository<ChatMessage, Long>
 		select m
 		from ChatMessage m
 		join fetch m.sender
+		where m.chatRoom.id = :roomId
 		order by m.id desc
 		""")
-	List<ChatMessage> findRecentMessage(Pageable pageable);
+	List<ChatMessage> findRecentMessage(Long roomId, Pageable pageable);
 
 	@Query("""
 		select m
 		from ChatMessage m
 		join fetch m.sender
-		where m.id < :lastMessageId
+		where m.id < :lastMessageId and m.chatRoom.id = :roomId
 		order by m.id desc
 		""")
 	List<ChatMessage> findMessageBefore(
-		@Param("lastMessageId") Long lastMessageId,
+		Long roomId,
+		Long lastMessageId,
 		Pageable pageable);
+
 }

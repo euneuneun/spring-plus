@@ -24,11 +24,11 @@ public class ChatQueryService {
 	}
 
 	// 기능
-	public List<ChatMessageResponse> getRecentMessage(int size) {
+	public List<ChatMessageResponse> getRecentMessage(Long roomId, int size) {
 
 		Pageable pageable = PageRequest.of(0, size);
 
-		List<ChatMessage> chatMessageList = chatMessasgeRepository.findRecentMessage(pageable);
+		List<ChatMessage> chatMessageList = chatMessasgeRepository.findRecentMessage(roomId, pageable);
 
 		List<ChatMessageResponse> chatMessageResponsesList = new ArrayList<>();
 
@@ -42,11 +42,11 @@ public class ChatQueryService {
 		return chatMessageResponsesList;
 	}
 
-	public List<ChatMessageResponse> getMessageBefore(Long lastMessageId, int size) {
+	public List<ChatMessageResponse> getMessageBefore(Long roomId, Long lastMessageId, int size) {
 
 		Pageable pageable = PageRequest.of(0, size);
 
-		List<ChatMessage> chatMessageList = chatMessasgeRepository.findMessageBefore(lastMessageId, pageable);
+		List<ChatMessage> chatMessageList = chatMessasgeRepository.findMessageBefore(roomId, lastMessageId, pageable);
 
 		List<ChatMessageResponse> chatMessageResponseList = new ArrayList<>();
 

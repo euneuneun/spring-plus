@@ -20,18 +20,20 @@ public class ChatQueryController {
 		this.chatQueryService = chatQueryService;
 	}
 
-	@GetMapping("/messages")
+	@GetMapping("/rooms/{roomId}/messages")
 	public List<ChatMessageResponse> getRecentMessage(
+		@PathVariable Long roomId,
 		@RequestParam(defaultValue = "50") int size) {
-		List<ChatMessageResponse> response = chatQueryService.getRecentMessage(size);
+		List<ChatMessageResponse> response = chatQueryService.getRecentMessage(roomId, size);
 		return response;
 	}
 
-	@GetMapping("/messages/before/{id}")
+	@GetMapping("/rooms/{roomId}/messages/before/{chatId}")
 	public List<ChatMessageResponse> getMessageBefore(
-		@PathVariable Long id,
+		@PathVariable Long roomId,
+		@PathVariable Long chatId,
 		@RequestParam(defaultValue = "50") int size) {
-		List<ChatMessageResponse> response = chatQueryService.getMessageBefore(id, size);
+		List<ChatMessageResponse> response = chatQueryService.getMessageBefore(roomId, chatId, size);
 		return response;
 	}
 }
