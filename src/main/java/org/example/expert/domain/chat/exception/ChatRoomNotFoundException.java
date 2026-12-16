@@ -1,4 +1,4 @@
-package org.example.expert.domain.common.exception;
+package org.example.expert.domain.chat.exception;
 
 public class ChatRoomNotFoundException extends RuntimeException {
 	public ChatRoomNotFoundException() {

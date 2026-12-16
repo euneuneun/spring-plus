@@ -1,4 +1,4 @@
-package org.example.expert.domain.common.exception;
+package org.example.expert.domain.user.exception;
 
 public class UserNotFoundException extends RuntimeException {
 	public UserNotFoundException() {
