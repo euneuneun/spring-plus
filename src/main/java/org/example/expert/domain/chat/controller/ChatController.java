@@ -50,7 +50,7 @@ public class ChatController {
 
 		// 받은 메시지를 발송 채팅방에 발송 시켜줘야 한다.
 		// 외부에서 받아온 dto를 전달 시켜줄 예정
-		messagingTemplate.convertAndSend("/sub/chat", request);
+		messagingTemplate.convertAndSend("/sub/chat/" + request.getChatRoomId(), request);
 	}
 
 }
