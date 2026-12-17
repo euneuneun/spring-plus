@@ -2,6 +2,8 @@ package org.example.expert.domain.chat.controller;
 
 import java.security.Principal;
 
+import org.example.expert.config.redis.ChatRedisPublisher;
+import org.example.expert.config.redis.RedisChatMessage;
 import org.example.expert.domain.chat.dto.request.ChatMessageRequest;
 import org.example.expert.domain.chat.entity.ChatMessage;
 import org.example.expert.domain.chat.entity.ChatRoom;
@@ -21,13 +23,15 @@ public class ChatController {
 
 	// 속성
 	// 실제 메세지를 보낼 때 사용한다.
+	private final ChatRedisPublisher chatRedisPublisher;
 	private final SimpMessagingTemplate messagingTemplate;
 	private final ChatMessasgeRepository chatMessasgeRepository;
 	private final ChatRoomRepository chatRoomRepository;
 
 	// 생성자
-	public ChatController(SimpMessagingTemplate messagingTemplate,
+	public ChatController(ChatRedisPublisher chatRedisPublisher, SimpMessagingTemplate messagingTemplate,
 		ChatMessasgeRepository chatMessasgeRepository, ChatRoomRepository chatRoomRepository) {
+		this.chatRedisPublisher = chatRedisPublisher;
 		this.messagingTemplate = messagingTemplate;
 		this.chatMessasgeRepository = chatMessasgeRepository;
 		this.chatRoomRepository = chatRoomRepository;
@@ -47,9 +51,10 @@ public class ChatController {
 
 		chatMessasgeRepository.save(message);
 
-		// 받은 메시지를 발송 채팅방에 발송 시켜줘야 한다.
-		// 외부에서 받아온 dto를 전달 시켜줄 예정
-		messagingTemplate.convertAndSend("/sub/chat/" + request.getChatRoomId(), request);
+		RedisChatMessage redisChatMessage = new RedisChatMessage(request.getChatRoomId(), sender.getId(),
+			sender.getNickname(), request.getContent());
+
+		chatRedisPublisher.publish(request.getChatRoomId(), redisChatMessage);
 	}
 
 }

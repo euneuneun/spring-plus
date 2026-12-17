@@ -16,6 +16,17 @@ services:
       timeout: 5s
       retries: 20
 
+  redis:
+    image: redis:7
+    container_name: spring-plus-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   app:
     build: .
     container_name: spring-plus-app
@@ -24,10 +35,13 @@ services:
     environment:
       # 컨테이너 안에서는 localhost가 아니라 서비스 이름(db)으로 접속
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/spring_plus
+      SPRING_DATA_REDIS_HOST: redis
     ports:
       - "8080:8080"
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
 volumes:
