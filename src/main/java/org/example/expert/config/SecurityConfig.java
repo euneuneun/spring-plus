@@ -33,8 +33,8 @@ public class SecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)
 			.addFilterBefore(new JwtFilter(jwtUtil), SecurityContextHolderAwareRequestFilter.class)
 			.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/auth/**", "/ws/**", "/error").permitAll()
-				.requestMatchers("/admin/**").hasRole("ADMIN")
+				.requestMatchers("/api/auth/**", "/ws/**", "/error", "/chat.html").permitAll()
+				.requestMatchers("/api/admin/**").hasRole("ADMIN")
 				.anyRequest().authenticated())
 			.exceptionHandling(e -> e
 				.authenticationEntryPoint((req, res, ex) -> res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "인증 필요"))
